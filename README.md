@@ -14,6 +14,8 @@ Interactive Persian-first educational periodic table with 118 element records, a
 
 *Captured from the public Pages demo on 2026-12-07 using Chromium; no backend server is needed for the demo.*
 
+[Watch the recorded browser walkthrough (GIF)](docs/media/live-walkthrough.gif) — actual search and element selection in the public demo, not a rendered concept.
+
 ## Features
 
 - Browse all 118 element records in Persian, with English names, atomic numbers and symbols.
