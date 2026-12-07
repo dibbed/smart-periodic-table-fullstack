@@ -8,6 +8,12 @@ Interactive Persian-first educational periodic table with 118 element records, a
 
 **[Open the live browser demo](https://dibbed.github.io/smart-periodic-table-fullstack/)** · [Deployment guide](docs/GITHUB_PAGES.md) · [Data and scientific limitations](docs/DATA_AND_SCIENCE.md)
 
+![Live desktop periodic table demo](docs/media/live-desktop.png)
+
+[Try all 118 elements now](https://dibbed.github.io/smart-periodic-table-fullstack/) · [Mobile screenshot](docs/media/live-mobile.png)
+
+*Captured from the public Pages demo on 2026-12-07 using Chromium; no backend server is needed for the demo.*
+
 ## Features
 
 - Browse all 118 element records in Persian, with English names, atomic numbers and symbols.
@@ -107,3 +113,6 @@ For changes to source data, update the canonical snapshot and the documented pro
 ## License
 
 Code: [MIT](LICENSE). Upstream scientific data retains its original source terms; see [data notes](docs/DATA_AND_SCIENCE.md).
+
+
+[Start here: use cases, examples and limitations](docs/START_HERE.md)
