@@ -44,8 +44,24 @@ jobs:
       - name: Build Production Bundle (Vite SPA)
         run: npm run build
 
-      - name: Run Core Test Suite (Node.js Test Runner)
-        run: npm test
-
-      - name: Run Full Enterprise Verification Pipeline
+      - name: Run full verification suite
         run: npm run test:all
+
+  browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run build:pages
+      - run: npm run test:browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-test-report
+          path: playwright-report/

@@ -2,7 +2,7 @@
  * Smart Periodic Table - Database Seeding & Schema Provisioning Script
  * 
  * Responsibilities:
- * - Reads canonical scientific datasets from data/elements.json (or fallback data/elements.seed.json).
+ * - Reads canonical scientific datasets from data/elements.json.
  * - Applies production SQLite performance PRAGMAs (WAL mode, Foreign Keys, Synchronous NORMAL, 64MB Cache).
  * - Creates standard database schema, tables (elements, metadata), and indices if not already present.
  * - Atomically seeds all 118 IUPAC elements within a transactional block.
@@ -87,14 +87,14 @@ function runSeed(options = {}) {
 // CLI Execution Support
 if (require.main === module) {
   const args = process.argv.slice(2);
-  const force = args.includes('--reset') || args.includes('--force') || true; // Default npm run seed to clean seed
+  const force = args.includes('--reset') || args.includes('--force'); // Reset requires explicit opt-in
 
   try {
     const { count } = runSeed({ forceReset: force });
     console.log(`=======================================================`);
     console.log(`  Smart Periodic Table SQLite Database Ready`);
     console.log(`  Location: ${DB_PATH}`);
-    console.log(`  Records:  ${count} Verified Elements`);
+    console.log(`  Records:  ${count} element records`);
     console.log(`=======================================================`);
     closeDatabase();
     process.exit(0);

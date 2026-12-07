@@ -29,15 +29,7 @@ function getSeedFilePath() {
     const candidate = resolveProjectPath(process.env.SEED_PATH, '');
     if (fs.existsSync(candidate)) return candidate;
   }
-  const primaryJson = path.join(DATA_DIR, 'elements.json');
-  if (fs.existsSync(primaryJson)) {
-    return primaryJson;
-  }
-  const fallbackSeed = path.join(DATA_DIR, 'elements.seed.json');
-  if (fs.existsSync(fallbackSeed)) {
-    return fallbackSeed;
-  }
-  return primaryJson;
+  return path.join(DATA_DIR, 'elements.json');
 }
 
 const SEED_PATH = getSeedFilePath();
@@ -464,29 +456,29 @@ function closeDatabase() {
 }
 
 /**
- * Calculates thermodynamic phase ('solid', 'liquid', 'gas', or 'unknown') of an element at a specified Kelvin temperature.
+ * Estimates educational phase ('solid', 'liquid', 'gas', or 'unknown') of an element at a specified Kelvin temperature.
  */
 function getElementPhaseAtKelvin(el, tempK) {
   if (!el || !Number.isFinite(tempK) || tempK < 0) return 'unknown';
   const melt = Number.isFinite(el.meltingPoint) ? el.meltingPoint : null;
   const boil = Number.isFinite(el.boilingPoint) ? el.boilingPoint : null;
-
-  if (melt !== null && boil !== null) {
-    if (tempK < melt) return 'solid';
-    if (tempK < boil) return 'liquid';
+  const special = ['He', 'C', 'As'].includes(el.symbol) ||
+    (melt !== null && boil !== null && melt >= boil);
+  if (!special) {
+    if (melt !== null && boil !== null) {
+      return tempK < melt ? 'solid' : tempK < boil ? 'liquid' : 'gas';
+    }
+    if (melt !== null && tempK < melt) return 'solid';
+    if (boil !== null && tempK >= boil) return 'gas';
+  } else if (el.symbol === 'He' && boil !== null && tempK >= boil) {
     return 'gas';
   }
-
-  if (melt !== null && tempK < melt) return 'solid';
-  if (boil !== null && tempK >= boil) return 'gas';
-
   if (Math.abs(tempK - 298.15) <= 5 && el.standardState) {
     const state = String(el.standardState).toLowerCase();
     if (state.includes('solid')) return 'solid';
     if (state.includes('liquid')) return 'liquid';
     if (state.includes('gas')) return 'gas';
   }
-
   return 'unknown';
 }
 

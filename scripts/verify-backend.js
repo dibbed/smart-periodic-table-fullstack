@@ -5,7 +5,7 @@ const http = require('node:http');
 const { initializeDatabase, closeDatabase, rowToElement, getAllElements, getElementById } = require('../server/db/database');
 const { app, startServer } = require('../server/index');
 
-console.log('--- RUNNING BACKEND ENTERPRISE VERIFICATION SUITE ---');
+console.log('--- RUNNING BACKEND VERIFICATION SUITE ---');
 
 const ROOT = path.join(__dirname, '..');
 const TEST_PORT = 3991;
@@ -308,7 +308,7 @@ async function runBackendVerification() {
     console.log('✓ Security headers and centralized error handling verified.');
 
     console.log('======================================================');
-    console.log('ALL BACKEND ENTERPRISE VERIFICATION TESTS PASSED (8/8)');
+    console.log('ALL BACKEND VERIFICATION TESTS PASSED (8/8)');
     console.log('======================================================');
   } finally {
     server.close();

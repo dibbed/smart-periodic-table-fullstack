@@ -83,32 +83,19 @@ const staticOptions = {
   }
 };
 
-if (isProduction && fs.existsSync(DIST_DIR)) {
+// Prefer the built React application, regardless of NODE_ENV.
+if (fs.existsSync(path.join(DIST_DIR, 'index.html'))) {
   app.use(express.static(DIST_DIR, staticOptions));
 }
-
+// Retain the old unbuilt client for compatibility with existing direct links.
 if (fs.existsSync(PUBLIC_DIR)) {
   app.use(express.static(PUBLIC_DIR, staticOptions));
 }
-
-if (!isProduction && fs.existsSync(DIST_DIR)) {
-  app.use(express.static(DIST_DIR, staticOptions));
-}
-
-// Root route handler
 app.get('/', (req, res) => {
   const distIndex = path.join(DIST_DIR, 'index.html');
   const publicIndex = path.join(PUBLIC_DIR, 'index.html');
-
-  if (isProduction && fs.existsSync(distIndex)) {
-    return res.sendFile(distIndex);
-  }
-  if (fs.existsSync(publicIndex)) {
-    return res.sendFile(publicIndex);
-  }
-  if (fs.existsSync(distIndex)) {
-    return res.sendFile(distIndex);
-  }
+  if (fs.existsSync(distIndex)) return res.sendFile(distIndex);
+  if (fs.existsSync(publicIndex)) return res.sendFile(publicIndex);
   res.status(404).send('Periodic Table client files not found.');
 });
 

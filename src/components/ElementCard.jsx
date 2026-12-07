@@ -52,13 +52,17 @@ export const ElementCard = ({
   };
 
   return (
-    <div
+    <button
+      type="button"
+      disabled={isFilteredOut}
+      aria-label={`${element.nameFa} (${element.symbol}), ${element.number}`}
+      aria-pressed={isSelected}
       style={stylePosition}
       onClick={() => onSelect && onSelect(element)}
       onMouseEnter={() => onHover && onHover(element)}
       onContextMenu={(e) => onToggleCompare && onToggleCompare(element, e)}
       className={`
-        relative flex flex-col justify-between p-1 rounded-xl border cursor-pointer transition-all duration-200 select-none
+        relative flex flex-col justify-between p-1 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-400 rounded-xl border cursor-pointer transition-all duration-200 select-none
         ${trendProperty !== 'none' ? trendStyle : catConfig.bg}
         ${isSelected ? 'ring-2 ring-cyan-400 scale-105 z-20 shadow-xl neon-border-cyan' : 'hover:scale-105 hover:z-10'}
         ${isCompared ? 'ring-2 ring-amber-400 border-amber-400 neon-border-amber' : ''}
@@ -95,7 +99,7 @@ export const ElementCard = ({
           ✓
         </div>
       )}
-    </div>
+    </button>
   );
 };
 

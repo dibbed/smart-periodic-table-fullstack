@@ -38,7 +38,7 @@ assert.equal(og.meltingPoint, null, 'Unknown Oganesson melting point must remain
 assert.ok(String(og.electronConfig).toLowerCase().includes('predicted'), 'Oganesson config prediction must be labeled');
 assert.ok(String(og.standardState).toLowerCase().includes('expected'), 'Oganesson standard state prediction must be labeled');
 
-const seed = JSON.parse(fs.readFileSync(path.join(__dirname,'..','data','elements.seed.json'),'utf8'));
+const seed = JSON.parse(fs.readFileSync(path.join(__dirname,'..','data','elements.json'),'utf8'));
 assert.equal(seed.length, 118);
 assert.ok(seed.every(e => !String(e.electronConfig || '').includes('[Z=')), 'No generated [Z=] fake electron configs allowed');
 assert.ok(seed.every(e => e.protons === e.number && e.electrons === e.number), 'Neutral atom p/e counts must match Z');
@@ -57,7 +57,10 @@ const clientSource = [
 assert.ok(clientSource.includes('el.gridColumn ?? el.group'));
 assert.ok(!clientSource.includes('جامد (مصنوعی)'));
 assert.ok(clientSource.includes('ایزوتوپ مرجع مدل'));
-assert.ok(clientSource.includes('پیش‌بینی: گاز'));
+const vm = require('node:vm');
+const legacy = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(__dirname, '..', 'public', 'js', 'constants.js'), 'utf8'), legacy);
+assert.equal(legacy.window.getPhaseAtTemp({ standardState: 'Expected to be a Gas' }, 298), 'پیش‌بینی: گاز');
 assert.ok(clientSource.includes('حالت استاندارد منبع'));
 assert.ok(clientSource.includes('requestAnimationFrame(initializeThree)'), '3D model must defer first WebGL init until layout is ready');
 assert.ok(clientSource.includes('new ResizeObserver(resizeRenderer)'), '3D model must react to first-tab/container resize');

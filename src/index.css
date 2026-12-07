@@ -131,15 +131,11 @@ input[type=range]::-moz-range-thumb {
     gap: 3px;
   }
 
-  /* Ensure drawer overlays gracefully on smaller devices */
+  /* On small screens keep the inspector in document flow. */
   .inspector-drawer {
-    position: fixed;
-    top: 0;
-    bottom: 0;
-    right: 0;
-    width: 100% !important;
-    max-width: 380px;
-    z-index: 50;
+    position: relative;
+    width: 100%;
+    max-width: none;
   }
 }
 
@@ -149,4 +145,8 @@ input[type=range]::-moz-range-thumb {
     grid-template-rows: repeat(10, minmax(46px, 1fr));
     gap: 2px;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
 }

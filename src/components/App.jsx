@@ -48,7 +48,7 @@ export const App = () => {
   const [temperatureK, setTemperatureK] = useState(298);
   const [viewMode, setViewMode] = useState('grid'); // 'grid' | 'blocks' | 'phase'
   const [isDarkMode, setIsDarkMode] = useState(true);
-  const [isAudioEnabled, setIsAudioEnabled] = useState(true);
+  const [isAudioEnabled, setIsAudioEnabled] = useState(false);
   const [activeTab, setActiveTab] = useState('info'); // 'info' | 'model' | 'apps' | 'similar' | 'trivia'
 
   const [isQuizOpen, setIsQuizOpen] = useState(false);
@@ -81,7 +81,7 @@ export const App = () => {
   // Keyboard navigation shortcuts
   useEffect(() => {
     const handleKeyDown = (e) => {
-      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key !== 'Escape' && (e.target.closest?.('input, textarea, select, button, [contenteditable=true]') || isQuizOpen || isCompareModalOpen || isCompoundModalOpen)) return;
 
       if (e.key === '/') {
         e.preventDefault();
@@ -132,7 +132,7 @@ export const App = () => {
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedElement, elements, comparisonList]);
+  }, [selectedElement, elements, comparisonList, isQuizOpen, isCompareModalOpen, isCompoundModalOpen]);
 
   // Auto-suggest search suggestions
   const searchSuggestions = useMemo(() => {
@@ -183,8 +183,8 @@ export const App = () => {
     return (
       <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col items-center justify-center gap-4">
         <div className="w-12 h-12 border-4 border-cyan-500/20 border-t-cyan-400 rounded-full animate-spin" />
-        <h2 className="text-base font-bold text-cyan-400">در حال بارگذاری جدول تناوبی کوانتومی...</h2>
-        <p className="text-xs text-slate-500 font-mono">SQLite Snapshot Engine</p>
+        <h2 className="text-base font-bold text-cyan-400">در حال بارگذاری جدول تناوبی...</h2>
+        <p className="text-xs text-slate-500 font-mono">Element data snapshot</p>
       </div>
     );
   }
@@ -195,7 +195,7 @@ export const App = () => {
       <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
         <div className="max-w-md w-full bg-slate-900 border border-rose-500/40 rounded-2xl p-6 text-center shadow-2xl space-y-4">
           <AlertTriangle className="w-12 h-12 text-rose-400 mx-auto" />
-          <h1 className="text-lg font-black text-rose-300">ارتباط با بک‌اند برقرار نشد</h1>
+          <h1 className="text-lg font-black text-rose-300">بارگذاری داده‌ها ناموفق بود</h1>
           <p className="text-sm text-slate-300 leading-7">{loadError}</p>
           <button
             onClick={loadData}
@@ -217,7 +217,7 @@ export const App = () => {
     >
       {/* 1. CYBER HUD HEADER NAVBAR */}
       <header
-        className={`h-16 border-b px-4 lg:px-6 flex items-center justify-between gap-3 sticky top-0 z-40 backdrop-blur-md ${
+        className={`min-h-16 py-2 border-b px-3 lg:px-6 flex flex-wrap items-center justify-between gap-2 sticky top-0 z-40 backdrop-blur-md ${
           isDarkMode ? 'bg-slate-950/80 border-slate-800/80' : 'bg-white/80 border-slate-200'
         }`}
       >
@@ -228,9 +228,9 @@ export const App = () => {
           </div>
           <div>
             <h1 className="text-sm lg:text-base font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400">
-              جدول تناوبی هوشمند کوانتومی
+              جدول تناوبی هوشمند
             </h1>
-            <p className="text-[9px] text-slate-400 font-mono">Quantum Chemistry HUD v3.0</p>
+            <p className="text-[9px] text-slate-400 font-mono">Educational periodic table</p>
           </div>
         </div>
 
@@ -278,7 +278,7 @@ export const App = () => {
         <div className="flex items-center gap-1.5">
           <button
             onClick={() => setIsCompoundModalOpen(true)}
-            className="hidden sm:flex items-center gap-1 px-2.5 py-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 rounded-xl text-xs font-bold transition active:scale-95"
+            className="flex items-center gap-1 px-2.5 py-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/30 rounded-xl text-xs font-bold transition active:scale-95"
             title="باز کردن مولکول‌ساز"
           >
             <Beaker className="w-3.5 h-3.5" />
@@ -324,9 +324,9 @@ export const App = () => {
       </header>
 
       {/* 2. MAIN APPLICATION CONTENT */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex flex-col lg:flex-row min-w-0 overflow-hidden">
         {/* Periodic Grid & Modes Container */}
-        <div className="flex-1 overflow-auto p-4 flex flex-col items-center justify-start gap-4">
+        <div className="flex-1 min-w-0 overflow-auto p-4 flex flex-col items-center justify-start gap-4">
           <PeriodicTable
             elements={elements}
             selectedElement={selectedElement}
@@ -357,7 +357,7 @@ export const App = () => {
         {/* 3. INSPECTOR DRAWER SIDEBAR */}
         {selectedElement && (
           <aside
-            className={`inspector-drawer w-96 border-r flex flex-col h-full z-30 shadow-2xl transition-all duration-300 ${
+            className={`inspector-drawer w-full lg:w-96 shrink-0 border-r flex flex-col h-full z-30 shadow-2xl transition-all duration-300 ${
               isDarkMode ? 'bg-slate-900/95 border-slate-800/90' : 'bg-white border-slate-200'
             }`}
           >
@@ -528,6 +528,10 @@ export const App = () => {
                     </div>
                     <div className="pt-2 mt-2 border-t border-slate-800 text-[10px] text-slate-500 font-sans leading-5">
                       داده‌های ناموجود عمداً «نامشخص» نمایش داده می‌شوند و با عدد تخمینی پر نمی‌شوند.
+                      {selectedElement.sourceUrl && (
+                        <p className="mt-1"><a className="underline text-cyan-400" href={selectedElement.sourceUrl} target="_blank" rel="noopener noreferrer">منبع داده عنصر</a></p>
+                      )}
+                      {selectedElement.isPredicted && <p className="mt-1 text-amber-400">برخی خواص این عنصر پیش‌بینی‌شده یا فاقد داده تجربی هستند.</p>}
                     </div>
                   </div>
                 </div>

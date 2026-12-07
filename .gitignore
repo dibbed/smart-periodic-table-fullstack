@@ -99,3 +99,9 @@ coverage/
 ehthumbs.db
 Thumbs.db
 [Dd]esktop.ini
+
+# Browser test output
+/playwright-report/
+/test-results/
+/dist-pages/
+/.playwright-browsers/

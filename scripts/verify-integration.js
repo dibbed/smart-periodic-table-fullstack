@@ -75,9 +75,11 @@ async function waitForServer(maxAttempts = 40, intervalMs = 150) {
     assert.equal(indexHtml.status, 200);
     assert.ok(indexHtml.headers['content-type'].includes('text/html'));
     assert.ok(indexHtml.body.includes('<div id="root"></div>'));
-    assert.ok(indexHtml.body.includes('href="css/style.css"'));
-    assert.ok(indexHtml.body.includes('src="js/atom3d.js"'));
-    assert.ok(indexHtml.body.includes('src="js/App.js"'));
+    const asset = indexHtml.body.match(/src="(\/assets\/[^"]+\.js)"/);
+    assert.ok(asset, 'Built React client must be served at the root after build');
+    const bundle = await request(asset[1]);
+    assert.equal(bundle.status, 200);
+    assert.ok(bundle.headers['content-type'].includes('javascript'));
     assert.ok(!indexHtml.body.includes('<style>'));
 
     console.log('Testing /css/style.css...');

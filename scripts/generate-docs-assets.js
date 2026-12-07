@@ -118,7 +118,7 @@ const atom3dSvg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://ww
 
   <g transform="translate(680, 85)">
     <rect width="180" height="185" rx="8" fill="#080e21" fill-opacity="0.85" stroke="#1e293b" stroke-width="1"/>
-    <text x="16" y="26" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="1">QUANTUM SHELLS</text>
+    <text x="16" y="26" fill="#38bdf8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="700" letter-spacing="1">ILLUSTRATIVE SHELLS</text>
     <text x="16" y="50" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">K (n=1): <tspan fill="#00f0ff" font-weight="700">2 e⁻</tspan></text>
     <text x="16" y="72" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">L (n=2): <tspan fill="#00f0ff" font-weight="700">8 e⁻</tspan></text>
     <text x="16" y="94" fill="#e2e8f0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12">M (n=3): <tspan fill="#00f0ff" font-weight="700">14 e⁻</tspan></text>
@@ -159,7 +159,7 @@ const tempSliderSvg = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http:
   <circle cx="44" cy="42" r="5" fill="#ef4444"/>
   <circle cx="60" cy="42" r="5" fill="#f59e0b"/>
   <circle cx="76" cy="42" r="5" fill="#10b981"/>
-  <text x="100" y="46" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Thermodynamic Kelvin Phase Transition Engine &#8226; Spectrum Simulation</text>
+  <text x="100" y="46" fill="#94a3b8" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="600">Simplified Kelvin Phase Estimates &#8226; Educational display</text>
   <rect x="680" y="28" width="180" height="28" rx="6" fill="#0f172a" stroke="#10b981" stroke-width="1"/>
   <text x="698" y="46" fill="#10b981" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600">T = 298.15 K (25.0°C)</text>
 

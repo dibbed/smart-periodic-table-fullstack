@@ -172,7 +172,7 @@ export const QuizModal = ({
     const ratio = finalScore / maxScore;
     if (ratio === 1) {
       return {
-        title: '🏆 نابغه شیمی کوانتومی',
+        title: '🏆 امتیاز کامل',
         desc: 'پاسخ ۱۰۰٪ بدون هیچ خطا! عملکرد بی‌نظیر!',
         color: 'text-amber-400',
         titleColor: 'text-amber-400',
@@ -180,15 +180,15 @@ export const QuizModal = ({
     }
     if (ratio >= 0.8) {
       return {
-        title: '🥇 شیمی‌دان ارشد',
-        desc: 'تسلط عالی بر جدول تناوبی و خواص عناصر.',
+        title: '🥇 امتیاز عالی',
+        desc: 'امتیاز بالا در این دور آزمون.',
         color: 'text-cyan-400',
         titleColor: 'text-cyan-400',
       };
     }
     if (ratio >= 0.6) {
       return {
-        title: '🥈 پژوهشگر کوشا',
+        title: '🥈 امتیاز خوب',
         desc: 'عملکرد بسیار خوب، با کمی مرور به اوج خواهید رسید.',
         color: 'text-emerald-400',
         titleColor: 'text-emerald-400',
@@ -196,14 +196,14 @@ export const QuizModal = ({
     }
     if (ratio >= 0.4) {
       return {
-        title: '🥉 دانشجوی مستعد',
+        title: '🥉 در حال تمرین',
         desc: 'پایه‌ای خوب، تمرین بیشتر در بخش نمادها توصیه می‌شود.',
         color: 'text-purple-400',
         titleColor: 'text-purple-400',
       };
     }
     return {
-      title: '🔬 کارآموز آزمایشگاه',
+      title: '🔬 نیاز به مرور',
       desc: 'جدول را مجدداً بررسی کرده و دوباره چالش را شروع کنید!',
       color: 'text-rose-400',
       titleColor: 'text-rose-400',

@@ -87,7 +87,7 @@ export const CATEGORIES = {
 
 /**
  * Calculates phase of an element at a specified Kelvin temperature.
- * Strictly maintains scientific fidelity:
+ * Simplified educational classification; not a phase diagram:
  * - If meltingPoint and boilingPoint are known: returns 'جامد', 'مایع', or 'گاز'.
  * - If at near room temperature (298K +- 5K) and standardState exists:
  *   returns verified state or 'پیش‌بینی: ...' when labeled expected/predicted.
@@ -98,34 +98,33 @@ export const CATEGORIES = {
  * @returns {string}
  */
 export const getPhaseAtTemp = (el, tempK) => {
-  if (!el) return 'نامشخص';
+  if (!el || !Number.isFinite(tempK) || tempK < 0) return 'نامشخص';
   const melt = Number.isFinite(el.meltingPoint) ? el.meltingPoint : null;
   const boil = Number.isFinite(el.boilingPoint) ? el.boilingPoint : null;
+  const state = String(el.standardState || '').toLowerCase();
+  const predicted = /expected|predicted/.test(state);
+  const label = (phase) => predicted ? `پیش‌بینی: ${phase}` : phase;
 
-  if (melt !== null && boil !== null) {
-    if (tempK < melt) return 'جامد';
-    if (tempK < boil) return 'مایع';
-    return 'گاز';
+  // Helium solidification requires elevated pressure. Carbon and arsenic
+  // sublime at ambient pressure; their source thresholds are not a simple
+  // normal-pressure melting/boiling pair. Do not invent a liquid interval.
+  const special = ['He', 'C', 'As'].includes(el.symbol) ||
+    (melt !== null && boil !== null && melt >= boil);
+  if (!special) {
+    if (melt !== null && boil !== null) {
+      return label(tempK < melt ? 'جامد' : tempK < boil ? 'مایع' : 'گاز');
+    }
+    if (melt !== null && tempK < melt) return label('جامد');
+    if (boil !== null && tempK >= boil) return label('گاز');
+  } else if (el.symbol === 'He' && boil !== null && tempK >= boil) {
+    return label('گاز');
   }
-
-  // If melting point is known and temperature is strictly below it:
-  if (melt !== null && tempK < melt) {
-    return 'جامد';
+  // The snapshot describes room-temperature state; do not extrapolate it.
+  if (Math.abs(tempK - 298.15) <= 5) {
+    if (state.includes('solid')) return label('جامد');
+    if (state.includes('liquid')) return label('مایع');
+    if (state.includes('gas')) return label('گاز');
   }
-
-  // If boiling point is known and temperature is at or above it:
-  if (boil !== null && tempK >= boil) {
-    return 'گاز';
-  }
-
-  if (Math.abs(tempK - 298) <= 5 && el.standardState) {
-    const state = String(el.standardState).toLowerCase();
-    const predicted = state.includes('expected') || state.includes('predicted');
-    if (state.includes('solid')) return predicted ? 'پیش‌بینی: جامد' : 'جامد';
-    if (state.includes('liquid')) return predicted ? 'پیش‌بینی: مایع' : 'مایع';
-    if (state.includes('gas')) return predicted ? 'پیش‌بینی: گاز' : 'گاز';
-  }
-
   return 'نامشخص';
 };
 

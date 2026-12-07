@@ -139,9 +139,9 @@
             </div>
             <div>
               <h1 className="text-sm lg:text-base font-black tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-blue-400 to-purple-400">
-                جدول تناوبی هوشمند کوانتومی
+                جدول تناوبی هوشمند
               </h1>
-              <p className="text-[9px] text-slate-400 font-mono">Quantum Chemistry HUD v3.0</p>
+              <p className="text-[9px] text-slate-400 font-mono">Educational periodic table</p>
             </div>
           </div>
 

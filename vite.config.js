@@ -14,8 +14,8 @@ export default defineConfig(({ mode }) => {
     // Project Pages live under /smart-periodic-table-fullstack/, not domain root.
     base: env.VITE_BASE_PATH || '/',
     // The legacy public/index.html conflicts with Vite's generated index.html.
-    // Exclude that legacy client only for the Pages preview build.
-    publicDir: env.VITE_STATIC_DEMO === 'true' ? false : 'public',
+    // Exclude that legacy client from both current React builds.
+    publicDir: false,
     server: {
       port: 5173,
       host: '127.0.0.1',

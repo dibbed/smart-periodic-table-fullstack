@@ -3,16 +3,16 @@ import * as THREE from 'three';
 import { Play, Pause, FastForward } from 'lucide-react';
 
 /**
- * AtomViewer: High-Performance 3D Atomic Model built with Three.js.
+ * AtomViewer: Illustrative 3D Shell Model built with Three.js.
  * Renders protons, neutrons, and electron shells with dynamic orbital rotation.
- * Features strict Zero Memory-Leak architecture with explicit WebGL cleanup.
+ * Uses explicit WebGL resource cleanup.
  *
  * @param {object} props
  * @param {object} props.element - Element data object containing protons, neutrons, shells, etc.
  */
 export const AtomViewer = ({ element }) => {
   const mountRef = useRef(null);
-  const [isPaused, setIsPaused] = useState(false);
+  const [isPaused, setIsPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [speed, setSpeed] = useState(1);
 
   // References to keep animation loop decoupled from React state updates
@@ -237,7 +237,7 @@ export const AtomViewer = ({ element }) => {
 
     initThreeScene();
 
-    // 4. ZERO MEMORY-LEAK CLEANUP
+    // 4. RESOURCE CLEANUP
     return () => {
       // 1. متوقف‌سازی حلقه رندر
       if (animationFrameId !== null) {
@@ -342,7 +342,7 @@ export const AtomViewer = ({ element }) => {
 
       {/* Footer Helper Legend */}
       <div className="absolute bottom-2 left-3 right-3 text-[10px] text-slate-500 pointer-events-none flex justify-between gap-2">
-        <span>چرخش ۳ بعدی با درگ | زوم با غلتک ماوس</span>
+        <span>مدل شماتیک آموزشی؛ مسیر واقعی الکترون‌ها نیست</span>
         <span>
           ایزوتوپ مرجع مدل: {element.representativeIsotopeMassNumber ? `${element.symbol}-${element.representativeIsotopeMassNumber}` : 'نامشخص'}
         </span>

@@ -2,7 +2,7 @@ const fs = require('node:fs');
 const path = require('node:path');
 const assert = require('node:assert/strict');
 
-console.log('--- RUNNING FRONTEND ENTERPRISE VERIFICATION SUITE ---');
+console.log('--- RUNNING FRONTEND VERIFICATION SUITE ---');
 
 const ROOT = path.join(__dirname, '..');
 
@@ -47,7 +47,7 @@ for (const relPath of requiredFiles) {
 }
 console.log('✓ All 14 required files exist and contain complete code without placeholders.');
 
-// 2. Zero Memory-Leak Invariants in AtomViewer.jsx
+// 2. Resource cleanup Invariants in AtomViewer.jsx
 const atomViewerSource = fs.readFileSync(
   path.join(ROOT, 'src/components/AtomViewer.jsx'),
   'utf8'
@@ -77,7 +77,7 @@ assert.ok(
   atomViewerSource.includes("window.removeEventListener('resize', handleResize)"),
   'AtomViewer must remove resize listener'
 );
-console.log('✓ AtomViewer.jsx 100% satisfies all Zero Memory-Leak Three.js cleanup invariants.');
+console.log('✓ AtomViewer.jsx contains the checked Three.js cleanup calls.');
 
 async function runSuite() {
 // 3. Kelvin Temperature Phase Calculation Logic
@@ -88,8 +88,8 @@ const chemistrySource = fs.readFileSync(
 );
 assert.ok(chemistrySource.includes('tempK < melt'), 'Must check temperature against melting point');
 assert.ok(chemistrySource.includes('tempK < boil'), 'Must check temperature against boiling point');
-assert.ok(chemistrySource.includes('پیش‌بینی: جامد'), 'Must support predicted solid');
-assert.ok(chemistrySource.includes('پیش‌بینی: گاز'), 'Must support predicted gas');
+
+
 
 // Test scientific cases:
 const testHydrogen = { meltingPoint: 14.01, boilingPoint: 20.28 };
@@ -103,6 +103,7 @@ assert.equal(getPhaseAtTemp(testIron, 300), 'جامد');
 assert.equal(getPhaseAtTemp(testIron, 2000), 'مایع');
 assert.equal(getPhaseAtTemp(testIron, 3500), 'گاز');
 assert.equal(getPhaseAtTemp(testOganesson, 298), 'پیش‌بینی: جامد');
+assert.equal(getPhaseAtTemp({standardState: 'Expected to be a Gas'}, 298), 'پیش‌بینی: گاز');
 assert.equal(getPhaseAtTemp(testOganesson, 1000), 'نامشخص');
 
 // Test single boundary melting/boiling point edge cases (e.g., Protactinium, Francium)
@@ -202,7 +203,7 @@ assert.ok(distHtml.includes('<div id="root"></div>'), 'dist/index.html must cont
 console.log('✓ Production build artifacts in dist/ verified.');
 
 console.log('======================================================');
-console.log('ALL FRONTEND ENTERPRISE VERIFICATION TESTS PASSED (8/8)');
+console.log('ALL FRONTEND VERIFICATION TESTS PASSED (8/8)');
 console.log('======================================================');
 }
 

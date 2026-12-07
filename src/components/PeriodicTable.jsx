@@ -90,10 +90,11 @@ export const PeriodicTable = ({
         }`}
       >
         {/* Search Input with Auto-suggest */}
-        <div className="relative flex-1 min-w-[280px]">
+        <div className="relative flex-1 min-w-0">
           <div className="relative flex items-center">
             <input
               id="searchInput"
+              aria-label="جستجوی عنصر"
               type="text"
               placeholder="جستجو در عناصر (نام، نماد یا عدد اتمی) - کلید / ..."
               value={searchQuery}
@@ -124,13 +125,13 @@ export const PeriodicTable = ({
               }`}
             >
               {searchSuggestions.map((el) => (
-                <div
+                <button type="button"
                   key={el.number}
                   onClick={() => {
                     onSelectElement && onSelectElement(el);
                     setSearchQuery && setSearchQuery('');
                   }}
-                  className={`p-2.5 flex items-center justify-between cursor-pointer text-xs border-b last:border-0 ${
+                  className={`w-full p-2.5 flex items-center justify-between cursor-pointer text-xs border-b last:border-0 ${
                     isDarkMode ? 'hover:bg-slate-800/80 border-slate-800/50' : 'hover:bg-slate-50 border-slate-100'
                   }`}
                 >
@@ -141,7 +142,7 @@ export const PeriodicTable = ({
                     </span>
                   </div>
                   <span className="text-[10px] text-slate-400 font-mono">Z = {el.number}</span>
-                </div>
+                </button>
               ))}
             </div>
           )}
@@ -197,13 +198,14 @@ export const PeriodicTable = ({
             isDarkMode ? 'border-slate-800/80 text-slate-300' : 'border-slate-300 text-slate-800 bg-white/70'
           }`}
         >
-          <div className="flex items-center gap-3 flex-1 min-w-[280px]">
+          <div className="flex items-center gap-3 flex-1 min-w-0">
             <span className="font-bold font-sans text-cyan-400 flex items-center gap-1 shrink-0">
               <Thermometer className="w-4 h-4 text-cyan-400" />
               دماسنج تعاملی:
             </span>
             <input
               type="range"
+              aria-label="دما بر حسب کلوین"
               min="0"
               max="6000"
               step="25"
@@ -239,6 +241,7 @@ export const PeriodicTable = ({
         </div>
       )}
 
+      <p className="text-xs text-center text-slate-400">تخمین آموزشی فاز در فشار معمول؛ فشار، تصعید و شرایط خاص مدل نمی‌شوند. مقادیر نامشخص یا پیش‌بینی‌شده قطعی نیستند.</p>
       {/* 3. TREND HEATMAP COLOR LEGEND */}
       {trendProperty !== 'none' && (
         <div className="w-full max-w-6xl flex items-center justify-between p-2.5 rounded-2xl bg-slate-900/90 border border-slate-800 text-xs cyber-glass">
@@ -253,7 +256,7 @@ export const PeriodicTable = ({
 
       {/* 4. VIEW MODE 1: STANDARD 18x10 PERIODIC GRID */}
       {viewMode === 'grid' && (
-        <div className="grid-periodic w-full max-w-6xl min-w-[980px]" style={{ direction: 'ltr' }}>
+        <div className="w-full overflow-x-auto" aria-label="جدول قابل پیمایش"><div className="grid-periodic w-full max-w-6xl min-w-[980px]" style={{ direction: 'ltr' }}>
           {elements.map((el) => {
             const isSelected = selectedElement?.number === el.number;
             const isHovered = hoveredElement?.number === el.number;
@@ -278,14 +281,14 @@ export const PeriodicTable = ({
               />
             );
           })}
-        </div>
+        </div></div>
       )}
 
       {/* 5. VIEW MODE 2: SUB-SHELL BLOCKS VIEW (s, p, d, f) */}
       {viewMode === 'blocks' && (
         <div className="w-full max-w-6xl space-y-6" style={{ direction: 'rtl' }}>
           {['s', 'p', 'd', 'f'].map((blockName) => {
-            const blockElements = elements.filter((e) => e.block === blockName);
+            const blockElements = elements.filter((e) => e.block === blockName && filteredElementNumbers.has(e.number));
             return (
               <div key={blockName} className="p-4 bg-slate-900/60 rounded-2xl border border-slate-800 cyber-glass">
                 <h3 className="text-sm font-bold text-cyan-400 mb-3 flex items-center gap-2">
@@ -295,7 +298,7 @@ export const PeriodicTable = ({
                 </h3>
                 <div className="flex flex-wrap gap-2">
                   {blockElements.map((el) => (
-                    <div
+                    <button type="button"
                       key={el.number}
                       onClick={() => onSelectElement(el)}
                       onMouseEnter={() => onHoverElement && onHoverElement(el)}
@@ -306,7 +309,7 @@ export const PeriodicTable = ({
                       <div className="text-[9px] font-mono opacity-70">{el.number}</div>
                       <div className="text-center font-bold text-sm">{el.symbol}</div>
                       <div className="text-[8px] truncate text-center">{el.nameFa}</div>
-                    </div>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -321,7 +324,7 @@ export const PeriodicTable = ({
           {['جامد', 'مایع', 'گاز', 'پیش‌بینی: جامد', 'پیش‌بینی: مایع', 'پیش‌بینی: گاز', 'نامشخص'].map(
             (phaseName) => {
               const phaseElements = elements.filter(
-                (e) => getPhaseAtTemp(e, temperatureK) === phaseName
+                (e) => filteredElementNumbers.has(e.number) && getPhaseAtTemp(e, temperatureK) === phaseName
               );
               if (phaseElements.length === 0) return null;
               return (
@@ -333,7 +336,7 @@ export const PeriodicTable = ({
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {phaseElements.map((el) => (
-                      <div
+                      <button type="button"
                         key={el.number}
                         onClick={() => onSelectElement(el)}
                         onMouseEnter={() => onHoverElement && onHoverElement(el)}
@@ -344,7 +347,7 @@ export const PeriodicTable = ({
                         <div className="text-[9px] font-mono opacity-70">{el.number}</div>
                         <div className="text-center font-bold text-sm">{el.symbol}</div>
                         <div className="text-[8px] truncate text-center">{el.nameFa}</div>
-                      </div>
+                      </button>
                     ))}
                   </div>
                 </div>
